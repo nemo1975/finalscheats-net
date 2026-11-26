@@ -4,6 +4,8 @@
 name = "bf6cheat-org"
 main = "worker.mjs"
 compatibility_date = "2025-10-11"
+# Top-level on purpose. A key under [assets] is ignored, so workers.dev never turns on.
+workers_dev = true
 
 [build]
 command = "npm ci && npm run build"
@@ -17,4 +19,3 @@ html_handling = "auto-trailing-slash"
 
 # Custom domains for finalcheats.net must be added in the dashboard (zone must be on this account).
 # Workers & Pages → bf6cheat-org → Settings → Domains & Routes → Add custom domain.
-workers_dev = true
