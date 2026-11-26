@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AddonProductDetail from '../../components/AddonProductDetail.astro';
+import { ADDON_PRODUCTS, getAddonProduct } from '../../data/addonProducts';
+import { productHub } from '../../data/products';
+import { getPageSeoEntry } from '../../config/pageSeo';
+import { breadcrumbSchema, productSchema } from '../../utils/schema';
+import { heroSlides } from '../../data/products';
+
+export function getStaticPaths() {
+  return ADDON_PRODUCTS.map((addon) => ({ params: { addon: addon.id } }));
+}
+
+const { addon: addonId } = Astro.params;
+const addon = getAddonProduct(addonId!);
+
+if (!addon) {
+  return Astro.redirect(productHub.path);
+}
+
+const seoEntry = getPageSeoEntry(addon.path);
+const metaTitle = seoEntry?.title ?? addon.heading;
+const metaDescription = seoEntry?.description ?? addon.description;
+const breadcrumbs = [
+  { name: 'Homepage', path: '/' },
+  { name: 'Product hub', path: productHub.path },
+  { name: addon.name, path: addon.path },
+];
+---
+
+<BaseLayout
+  title={metaTitle}
+  description={metaDescription}
+  jsonLd={[
+    productSchema({
+      name: addon.name,
+      description: metaDescription,
+      url: addon.path,
+      offerUrl: addon.buyUrl,
+      image: addon.images?.[0]?.src ?? heroSlides[0]?.src,
+      sku: addon.id,
+    }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <AddonProductDetail addon={addon} breadcrumbs={breadcrumbs} shareTitle={metaTitle} />
+</BaseLayout>

@@ -15,6 +15,6 @@ binding = "ASSETS"
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
 
-# Custom domains for bf6cheat.org must be added in the dashboard (zone must be on this account).
+# Custom domains for finalcheats.net must be added in the dashboard (zone must be on this account).
 # Workers & Pages → bf6cheat-org → Settings → Domains & Routes → Add custom domain.
 workers_dev = true

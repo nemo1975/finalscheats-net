@@ -1,4 +1,4 @@
-const storagePrefix = 'bf6hacks-forum-vote:';
+const storagePrefix = 'finals-forum-vote:';
 
 export function initForumVotes(): void {
   document.querySelectorAll<HTMLElement>('[data-forum-card], [data-forum-vote]').forEach((post) => {

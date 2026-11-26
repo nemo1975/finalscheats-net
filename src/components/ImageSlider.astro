@@ -32,7 +32,9 @@ const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
 <div
   class:list={[
     'relative w-full',
-    'rounded-xl border border-border bg-card p-2 shadow-sm',
+    isHero
+      ? 'overflow-hidden rounded-2xl border border-primary/25 bg-black shadow-lg shadow-black/20 ring-1 ring-primary/15'
+      : 'rounded-xl border border-border bg-card p-2 shadow-sm',
     desktopOnly && 'hidden lg:block',
   ]}
   id={id}
@@ -49,7 +51,7 @@ const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
         <CarouselItem class="basis-full">
           <figure
             class:list={[
-              isHero ? 'aspect-[16/10] overflow-hidden rounded-lg bg-muted/30' : 'overflow-hidden rounded-lg',
+              isHero ? 'aspect-video overflow-hidden bg-black' : 'overflow-hidden rounded-lg',
             ]}
           >
             <ResponsiveImage
@@ -62,22 +64,22 @@ const imageWidths = isHero ? HERO_IMAGE_WIDTHS : undefined;
               fetchPriority={isHero && i === 0 ? 'high' : undefined}
               sizes={imageSizes}
               desktopOnly={desktopOnly}
-              class={isHero ? 'h-full w-full object-contain' : undefined}
+              class={isHero ? 'h-full w-full object-cover' : undefined}
             />
             {!isHero && (img.caption || img.captionDesc) && (
               <figcaption class="mt-2 px-1 text-sm text-muted-foreground">
                 <strong class="text-foreground">{img.caption}</strong>
-                {img.captionDesc && ` — ${img.captionDesc}`}
+                {img.captionDesc && `: ${img.captionDesc}`}
               </figcaption>
             )}
           </figure>
         </CarouselItem>
       ))}
     </CarouselContent>
-    {!isHero && images.length > 1 && (
+    {images.length > 1 && (
       <>
-        <CarouselPrevious class="left-2" />
-        <CarouselNext class="right-2" />
+        <CarouselPrevious class="left-2 z-10" />
+        <CarouselNext class="right-2 z-10" />
       </>
     )}
   </Carousel>

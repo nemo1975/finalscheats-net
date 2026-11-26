@@ -13,8 +13,18 @@ if (!src) {
 const meta = await sharp(src).metadata();
 console.log('source', meta.width, meta.height, meta.format);
 
+const raw = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+for (let i = 0; i < raw.data.length; i += 4) {
+  if (Math.max(raw.data[i], raw.data[i + 1], raw.data[i + 2]) < 40) raw.data[i + 3] = 0;
+}
+const base = await sharp(raw.data, {
+  raw: { width: raw.info.width, height: raw.info.height, channels: 4 },
+})
+  .png()
+  .toBuffer();
+
 async function png(size) {
-  return sharp(src)
+  return sharp(base)
     .resize(size, size, { fit: 'cover', position: 'centre' })
     .png({ compressionLevel: 9 })
     .toBuffer();
@@ -76,7 +86,7 @@ console.log('wrote favicon.ico', ico.length);
 const png128 = await png(128);
 const b64 = png128.toString('base64');
 const svg = [
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Battlefield 6 Hacks">',
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="THE FINALS Cheats">',
   `  <image href="data:image/png;base64,${b64}" width="128" height="128" />`,
   '</svg>',
   '',

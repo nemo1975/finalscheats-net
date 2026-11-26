@@ -5,69 +5,84 @@ export interface PageSeoEntry {
 
 export const PAGE_SEO: Record<string, PageSeoEntry> = {
   '/': {
-    title: 'Battlefield 6 Cheats for PC | ESP & Aimbot Features',
+    title: 'The Finals Cheats & Hacks for PC | Aimbot & ESP',
     description:
-      'Explore Battlefield 6 cheats for PC, compare ESP and aimbot features, review compatibility, and find product details before checkout.',
+      'The Finals cheats for PC with aimbot, ESP, and wallhack. Compare The Finals hacks, check compatibility, and review plans before checkout.',
   },
-  '/products/battlefield-6-cheats/': {
-    title: 'Cheats – Battlefield 6 Complete, Aimbot & ESP Plans',
+  '/the-finals-hacks/': {
+    title: 'The Finals Hacks for PC | Cheat Plans',
     description:
-      'Compare Battlefield 6 cheat tiers: 29-module Complete suite, Aimbot-only, or ESP wallhack. Feature lists, setup steps, plan table, and FAQs before checkout.',
+      'The Finals hacks for PC: compare the full suite, aimbot, and ESP plans. See what each The Finals cheat includes before you check out.',
   },
-  '/products/battlefield-6-cheats/complete/': {
-    title: 'Battlefield 6 Complete Cheats | Full Aimbot & ESP Suite',
+  '/the-finals-aimbot/': {
+    title: 'The Finals Aimbot for PC | Soft Aim & FOV',
     description:
-      'Battlefield 6 complete cheat suite: 29 modules including aimbot, ESP, wallhack, crosshair tools and cloud configs. Built for large-scale BF6 matches on PC.',
+      'The Finals aimbot for PC uses smoothness as soft aim, plus FOV limits and bone selection. Pair this aimbot hack with ESP or the full suite.',
   },
-  '/products/battlefield-6-cheats/aimbot/': {
-    title: 'Battlefield 6 Aimbot | Smooth FOV & Bone Selection',
+  '/the-finals-esp/': {
+    title: 'The Finals ESP for PC | Player ESP & Wallhack',
     description:
-      'Battlefield 6 aimbot with smoothness sliders, FOV limits, bone selection and visible checks. Pair with ESP or grab the full BF6 cheat package.',
+      'The Finals ESP for PC shows player ESP and enemy ESP through cover, with wallhack boxes, skeletons, health, and distance for Cashout.',
   },
-  '/products/battlefield-6-cheats/esp-wallhack/': {
-    title: 'Battlefield 6 ESP & Wallhack | Player & Bot Overlays',
+  '/the-finals-cheat-features/': {
+    title: 'The Finals Cheat Features | Menu & Modules',
     description:
-      'Battlefield 6 ESP and wallhack with boxes, skeletons, health bars, snaplines and distance readouts. Tune colors and range before you queue Conquest.',
+      'The Finals cheat features for PC cover aimbot, ESP, wallhack, crosshair tools, and the cheat menu. See what the cheat software includes.',
+  },
+  '/the-finals-cheats-faq/': {
+    title: 'The Finals Cheats FAQ | PC Setup & Plans',
+    description:
+      'The Finals cheats FAQ covers Windows setup, aimbot and ESP plans, the portal download, and what to check after a game patch.',
+  },
+  '/products/the-finals-cheats/complete/': {
+    title: 'The Finals Complete Suite | All PC Modules',
+    description:
+      'The complete Finals package for PC combines aimbot, ESP, crosshair tools, and cloud configs on one license. Review the module list before checkout.',
+  },
+  '/products/cloud-dma/': {
+    title: 'Cloud DMA for THE FINALS | PC Add-on',
+    description:
+      'Cloud DMA is an optional add-on tied to the Cloud-DMA menu option. It checks out separately from the main THE FINALS license.',
+  },
+  '/products/hwid-spoofer/': {
+    title: 'HWID Spoofer for PC | Hardware Change',
+    description:
+      'HWID Spoofer is a standalone utility for a hardware change when you move PCs or rebuild Windows. It is separate from the THE FINALS plans.',
   },
   '/blog/': {
-    title: 'Battlefield 6 Cheats Blog | Aimbot, ESP & Setup Guides',
+    title: 'THE FINALS Cheats Blog | Aimbot, ESP & Setup Guides',
     description:
-      'Battlefield 6 cheats blog with aimbot guides, ESP wallhack tips, plan comparisons, and loader setup for PC players before checkout.',
+      'THE FINALS cheats blog with aimbot guides, ESP wallhack tips, plan comparisons, and loader setup for PC players before checkout.',
   },
   '/reviews/': {
-    title: 'Battlefield 6 Hacks Reviews | 127+ PC Player Ratings',
+    title: 'THE FINALS Cheats Reviews | 127+ PC Player Ratings',
     description:
-      'Read Battlefield 6 hacks reviews from PC players—aimbot tuning, ESP clarity, loader setup, and honest notes on patch-day downtime.',
+      'Read THE FINALS cheats reviews from PC players: aimbot tuning, ESP clarity, loader setup, and notes on patch-day downtime.',
   },
   '/forum/': {
-    title: 'Battlefield 6 Cheats Forum | Setup, Aimbot & ESP Talk',
+    title: 'THE FINALS Cheats Forum | Setup, Aimbot & ESP Talk',
     description:
-      'Battlefield 6 cheats forum for aimbot settings, ESP layout tips, loader setup and patch-day questions from real PC players.',
-  },
-  '/faq/': {
-    title: 'FAQ | Battlefield 6 Hacks Setup, Plans & Ban Risk PC',
-    description:
-      'Battlefield 6 hacks FAQ: Windows requirements, aimbot and ESP basics, plan durations, HWID reset, loader setup, and what to check after every BF6 patch.',
+      'THE FINALS cheats forum for aimbot settings, ESP layout tips, loader setup and patch-day questions from real PC players.',
   },
   '/terms/': {
-    title: 'Terms | Battlefield 6 Cheats License & Refunds',
+    title: 'Terms | THE FINALS Cheats License & Refunds',
     description:
-      'Terms for buying Battlefield 6 cheats on bf6cheat.org — license use, delivery, refunds and account risk on PC.',
+      'Terms for buying THE FINALS cheats on finalcheats.net: license use, delivery, refunds, and account risk on PC.',
   },
   '/privacy/': {
     title: 'Privacy – cookies and contact data when you browse',
     description:
-      'Privacy: How bf6cheat.org uses analytics, cookies and contact data when you browse Battlefield 6 cheat pages on this site.',
+      'Privacy: How finalcheats.net uses analytics, cookies and contact data when you browse THE FINALS cheat pages on this site.',
   },
   '/about/': {
-    title: 'Battlefield 6 – forums and checkout paths for PC players',
+    title: 'THE FINALS – forums and checkout paths for PC players',
     description:
-      'About this Battlefield 6 resource: aimbot and ESP module guides, forum threads, checkout paths, plan comparisons, and FAQs for PC players on Windows.',
+      'About this THE FINALS resource: aimbot and ESP module guides, forum threads, checkout paths, plan comparisons, and FAQs for PC players on Windows.',
   },
   '/support/': {
-    title: 'Battlefield 6 Cheats Support | Loader & Checkout Help',
+    title: 'THE FINALS Cheats Support | Loader & Checkout Help',
     description:
-      'Support for Battlefield 6 cheats: loader setup, HWID resets, billing help, ticket checklist, and FAQs. Email and Discord help for PC players after.',
+      'Support for THE FINALS cheats: loader setup, HWID resets, billing help, ticket checklist, and FAQs. Email and Discord help for PC players after.',
   },
 };
 

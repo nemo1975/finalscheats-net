@@ -10,7 +10,7 @@ import Icon from './icons/Icon.astro';
     <SectionHeader
       eyebrow="Player feedback"
       title="What PC players say after trying the modules"
-      desc={`${REVIEW_SUMMARY.total}+ written reviews across aimbot, ESP, and loader setup — mixed opinions, no fluff.`}
+      desc={`${REVIEW_SUMMARY.total}+ written notes on aimbot, ESP, and the loader. Mixed, and not all of them are happy.`}
       titleId="reviews-title"
     />
 
@@ -22,7 +22,7 @@ import Icon from './icons/Icon.astro';
       </div>
     </div>
 
-    <ul class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-10 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
       {featuredReviews.map((review) => (
         <li class="rounded-2xl border border-border/60 bg-muted/20 p-5">
           <div class="flex items-center justify-between gap-2">

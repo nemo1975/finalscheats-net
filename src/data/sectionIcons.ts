@@ -3,12 +3,8 @@ import type { IconName } from '../components/icons/types';
 export const featureIcons: Record<string, IconName> = {
   Scripts: 'stepCrosshair',
   'ESP Wallhack / ESP': 'featureEsp',
-  'Radar & Loot': 'featureRadar',
   'Aimbot': 'featureAimbot',
   'Utility Suite': 'featureUtilitySuite',
-  'Loot Assist': 'compareAutoFarm',
-  'Stream Proof': 'streamProof',
-  'Radar Hack': 'compareZoomHack',
   'Cloud Config & Updates': 'compareCloudBackup',
 };
 
@@ -19,7 +15,6 @@ export const setupStepIcons: IconName[] = ['acqPackage', 'acqSettings', 'acqChec
 export const toolkitIcons: Record<string, IconName> = {
   Combat: 'toolkitCombat',
   Vision: 'toolkitVision',
-  Radar: 'toolkitRadar',
   Weapons: 'toolkitWeapons',
   Movement: 'toolkitMovement',
   Profiles: 'toolkitProfiles',
@@ -44,23 +39,23 @@ export const blogTagIcons: Record<string, IconName> = {
 
 export const heroStatusPills: { icon: IconName; label: string }[] = [
   { icon: 'espActive', label: 'Player ESP' },
-  { icon: 'radarOnline', label: '2D Radar' },
+  { icon: 'settings', label: 'Menu binds' },
   { icon: 'seasonBuild', label: 'Live builds' },
   { icon: 'featureAimbot', label: 'Aimbot tuning' },
   { icon: 'softAim', label: 'Smooth aim' },
   { icon: 'noRecoil', label: 'Crosshair tools' },
-  { icon: 'streamProof', label: 'Stream-safe test' },
-  { icon: 'featureEsp', label: 'Vehicle ESP' },
+  { icon: 'streamProof', label: 'Record a test' },
+  { icon: 'featureEsp', label: 'Health bars' },
   { icon: 'skeletonEsp', label: 'Skeleton ESP' },
-  { icon: 'uavRadar', label: 'Conquest radar' },
+  { icon: 'seasonBuild', label: 'Saved configs' },
   { icon: 'mapHack', label: 'Wallhack overlays' },
   { icon: 'support247', label: '24/7 Support' },
-  { icon: 'instantDelivery', label: 'Instant key' },
+  { icon: 'instantDelivery', label: 'Portal key' },
   { icon: 'settings', label: 'Config saves' },
-  { icon: 'triggerBot', label: 'Trigger options' },
+  { icon: 'triggerBot', label: 'Visible check' },
   { icon: 'boneSelect', label: 'Bone Select' },
   { icon: 'liveStatus', label: 'Live Status' },
-  { icon: 'autoUpdates', label: 'Auto Updates' },
+  { icon: 'autoUpdates', label: 'Portal updates' },
 ];
 
 export const heroStatIcons: IconName[] = [

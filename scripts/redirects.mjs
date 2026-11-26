@@ -1,6 +1,6 @@
 /** Static path redirects (301). Keys are pathname without query/hash. */
-const BF6_HUB = '/products/battlefield-6-cheats/';
-const BF6_COMPLETE = '/products/battlefield-6-cheats/complete/';
+const FINALS_HUB = '/the-finals-hacks/';
+const FINALS_COMPLETE = '/products/the-finals-cheats/complete/';
 
 export const PATH_REDIRECTS = new Map([
   ['/blog', '/blog/'],
@@ -10,21 +10,28 @@ export const PATH_REDIRECTS = new Map([
   ['/support', '/support/'],
   ['/privacy', '/privacy/'],
   ['/terms', '/terms/'],
-  ['/faq', '/faq/'],
-  ['/cheats', BF6_HUB],
-  ['/cheats/', BF6_HUB],
-  ['/cheats/lite', BF6_HUB],
-  ['/cheats/lite/', BF6_HUB],
-  ['/cheats/pro', BF6_HUB],
-  ['/cheats/pro/', BF6_HUB],
-  ['/cheats/elite', BF6_COMPLETE],
-  ['/cheats/elite/', BF6_COMPLETE],
+  ['/cheats', FINALS_HUB],
+  ['/cheats/', FINALS_HUB],
+  ['/cheats/lite', FINALS_HUB],
+  ['/cheats/lite/', FINALS_HUB],
+  ['/cheats/pro', FINALS_HUB],
+  ['/cheats/pro/', FINALS_HUB],
+  ['/cheats/elite', FINALS_COMPLETE],
+  ['/cheats/elite/', FINALS_COMPLETE],
   ['/cheats/compare', '/forum/'],
   ['/cheats/compare/', '/forum/'],
-  ['/products/fortnite-cheats', BF6_HUB],
-  ['/products/fortnite-cheats/', BF6_HUB],
-  ['/products/dota-2-cheats', BF6_HUB],
-  ['/products/dota-2-cheats/', BF6_HUB],
+  ['/products/fortnite-cheats', FINALS_HUB],
+  ['/products/fortnite-cheats/', FINALS_HUB],
+  ['/products/dota-2-cheats', FINALS_HUB],
+  ['/products/dota-2-cheats/', FINALS_HUB],
+  ['/faq', '/the-finals-cheats-faq/'],
+  ['/faq/', '/the-finals-cheats-faq/'],
+  ['/products/the-finals-cheats', '/the-finals-hacks/'],
+  ['/products/the-finals-cheats/', '/the-finals-hacks/'],
+  ['/products/the-finals-cheats/aimbot', '/the-finals-aimbot/'],
+  ['/products/the-finals-cheats/aimbot/', '/the-finals-aimbot/'],
+  ['/products/the-finals-cheats/esp-wallhack', '/the-finals-esp/'],
+  ['/products/the-finals-cheats/esp-wallhack/', '/the-finals-esp/'],
 ]);
 
 /** Paths that should not receive a forced trailing slash. */

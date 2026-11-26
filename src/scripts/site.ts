@@ -1,19 +1,3 @@
-function initFonts() {
-  const root = document.documentElement;
-
-  const markReady = () => {
-    root.classList.remove('fonts-pending');
-    root.classList.add('fonts-ready');
-  };
-
-  if (!document.fonts?.ready) {
-    markReady();
-    return;
-  }
-
-  document.fonts.ready.then(markReady).catch(markReady);
-}
-
 function initNavHighlight() {
   const path = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
 
@@ -93,7 +77,7 @@ function initThemeMetaColor() {
   if (!metaTheme) return;
 
   const update = () => {
-    metaTheme.content = document.documentElement.classList.contains('dark') ? '#0D0A14' : '#f5f7fa';
+    metaTheme.content = document.documentElement.classList.contains('dark') ? '#0c0c0c' : '#f4f4f2';
   };
 
   update();
@@ -102,7 +86,6 @@ function initThemeMetaColor() {
 }
 
 function bootSite() {
-  initFonts();
   initFaqFilters();
   initNavHighlight();
   initInPageScroll();

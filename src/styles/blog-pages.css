@@ -236,6 +236,14 @@
   text-align: left;
 }
 
+.blog-prose img {
+  width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+}
+
 .blog-article__prose .overflow-x-auto {
   margin: 1.5em 0;
   border: 1px solid var(--border);

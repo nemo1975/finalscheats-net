@@ -4,11 +4,11 @@ import { getPageSeoEntry } from './pageSeo';
 
 export const SITE_ORIGIN = `https://${t.site.domain}`;
 
-export const DEFAULT_OG_IMAGE = '/images/gameplay/battlefield-6-config-presets.png';
+export const DEFAULT_OG_IMAGE = '/images/gameplay/finals-player-esp.png';
 
 export const GA_MEASUREMENT_ID = import.meta.env.PUBLIC_GA_MEASUREMENT_ID as string | undefined;
 
-/** @example @fortnitecheats */
+/** Optional Twitter handle, for example @finalscheats */
 export const TWITTER_SITE = import.meta.env.PUBLIC_TWITTER_SITE as string | undefined;
 
 export const TWITTER_CREATOR = import.meta.env.PUBLIC_TWITTER_CREATOR as string | undefined;
@@ -52,11 +52,11 @@ export function pageTitle(keyword: string, brand = t.site.name): string {
   return `${trimmed}${suffix}`;
 }
 
-/** Keep meta descriptions direct about Battlefield 6 cheats for SERP snippets. */
+/** Keep meta descriptions direct about THE FINALS cheats for SERP snippets. */
 export function cheatMetaDescription(text: string): string {
   const trimmed = text.trim();
-  if (/battlefield\s*6|bf6/i.test(trimmed)) return trimmed;
-  return `Battlefield 6 cheats: ${trimmed}`;
+  if (/the finals/i.test(trimmed)) return trimmed;
+  return `THE FINALS cheats: ${trimmed}`;
 }
 
 export const DEFAULT_OG_IMAGE_WIDTH = 1200;

@@ -1,6 +1,11 @@
-export const SITE_DOMAIN = 'bf6cheat.org';
+export const SITE_DOMAIN = 'finalcheats.net';
 export const SITE_URL = `https://${SITE_DOMAIN}`;
-export const PRODUCT_BASE = '/products/battlefield-6-cheats/';
-export const TITLE_PREFIX = 'Battlefield 6';
+export const PRODUCT_BASE = '/products/the-finals-cheats/';
+export const HUB_PATH = '/the-finals-hacks/';
+export const AIMBOT_PATH = '/the-finals-aimbot/';
+export const ESP_PATH = '/the-finals-esp/';
+export const FEATURES_PATH = '/the-finals-cheat-features/';
+export const FAQ_PATH = '/the-finals-cheats-faq/';
+export const TITLE_PREFIX = 'THE FINALS';
 export const SUPPORT_EMAIL = `support@${SITE_DOMAIN}`;
 export const DISCORD_URL = 'https://discord.com/invite/Vu85F8auQS';

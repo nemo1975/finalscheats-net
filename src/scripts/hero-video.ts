@@ -57,6 +57,9 @@ export function initHeroVideos() {
     let player: HeroPlayer | undefined;
     let scrubbing = false;
     let userStarted = false;
+    let bootStarted = false;
+    let playWhenReady = false;
+    let tick = 0;
 
     const isPlaying = () =>
       player && typeof player.getPlayerState === 'function' && player.getPlayerState() === window.YT.PlayerState.PLAYING;
@@ -88,7 +91,16 @@ export function initHeroVideos() {
       setToggleUi(true);
     };
 
-    void ensureYouTubeApi().then(() => {
+    const bootPlayer = () => {
+      if (bootStarted) return;
+      bootStarted = true;
+      void ensureYouTubeApi().then(() => {
+        if (player) return;
+        createPlayer();
+      });
+    };
+
+    const createPlayer = () => {
       player = new window.YT.Player(mount, {
         videoId,
         width: '100%',
@@ -112,7 +124,20 @@ export function initHeroVideos() {
         events: {
           onReady: (e) => {
             e.target.mute();
-            pauseAtStart();
+            if (playWhenReady) playClip();
+            else pauseAtStart();
+            if (!tick) {
+              tick = window.setInterval(() => {
+                if (!player || scrubbing || typeof player.getCurrentTime !== 'function') return;
+                if (!isPlaying()) return;
+                const t = player.getCurrentTime();
+                if (t >= clipEnd - 0.2) {
+                  player.seekTo(clipStart, true);
+                  player.playVideo();
+                }
+                syncUi(t);
+              }, 250);
+            }
           },
           onStateChange: (e) => {
             if (e.data === window.YT.PlayerState.PLAYING) {
@@ -128,21 +153,27 @@ export function initHeroVideos() {
           },
         },
       });
-    });
+    };
 
-    const tick = window.setInterval(() => {
-      if (!player || scrubbing || typeof player.getCurrentTime !== 'function') return;
-      if (!isPlaying()) return;
-      const t = player.getCurrentTime();
-      if (t >= clipEnd - 0.2) {
-        player.seekTo(clipStart, true);
-        player.playVideo();
-      }
-      syncUi(t);
-    }, 250);
+    const scheduleBoot = () => {
+      const run = () => {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => bootPlayer(), { timeout: 2500 });
+        } else {
+          window.setTimeout(bootPlayer, 1500);
+        }
+      };
+      if (document.readyState === 'complete') run();
+      else window.addEventListener('load', run, { once: true });
+    };
+    scheduleBoot();
 
     toggleBtn.addEventListener('click', () => {
-      if (!player) return;
+      if (!player) {
+        playWhenReady = true;
+        bootPlayer();
+        return;
+      }
       if (isPlaying()) {
         player.pauseVideo();
         setToggleUi(false);
@@ -158,7 +189,11 @@ export function initHeroVideos() {
       scrubbing = false;
     });
     scrub.addEventListener('input', () => {
-      if (!player || typeof player.seekTo !== 'function') return;
+      if (!player || typeof player.seekTo !== 'function') {
+        playWhenReady = true;
+        bootPlayer();
+        return;
+      }
       userStarted = true;
       const ratio = Number(scrub.value) / 1000;
       const target = clipStart + ratio * clipLen;
@@ -171,7 +206,7 @@ export function initHeroVideos() {
     root.addEventListener(
       'astro:before-preparation',
       () => {
-        window.clearInterval(tick);
+        if (tick) window.clearInterval(tick);
         player?.destroy?.();
       },
       { once: true },

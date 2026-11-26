@@ -1,6 +1,6 @@
 import { t } from '../i18n';
 import { checkoutForSlug } from '../config/checkout';
-import { PRODUCT_BASE } from '../config/site';
+import { HUB_PATH, PRODUCT_BASE } from '../config/site';
 import type { IconName } from '../components/icons/types';
 
 export interface ProductSlide {
@@ -64,7 +64,7 @@ export const productRelatedForumSlugs: Record<string, string[]> = {
     'esp-boxes-too-bright-at-night-maps',
     'save-config-profiles-between-pcs',
     'patch-day-menu-not-opening',
-    'vehicle-esp-worth-it-on-conquest',
+    'health-bars-worth-it-on-cashout',
   ],
   aimbot: [
     'aimbot-smoothness-and-fov-sweet-spot',
@@ -76,7 +76,7 @@ export const productRelatedForumSlugs: Record<string, string[]> = {
   'esp-wallhack': [
     'esp-boxes-too-bright-at-night-maps',
     'skeleton-esp-fps-drop-1080ti',
-    'vehicle-esp-worth-it-on-conquest',
+    'health-bars-worth-it-on-cashout',
     'obs-game-capture-showing-overlay',
     'head-vs-chest-bone-priority',
     'how-long-wait-after-game-update',
@@ -87,7 +87,7 @@ const defaultAcquisitionSteps: AcquisitionStep[] = [
   {
     num: '01',
     title: 'Check status',
-    desc: 'Confirm Battlefield 6 hacks are online on our status banner before you buy—especially right after a game or anti-cheat patch.',
+    desc: 'Confirm THE FINALS cheats are online on the status banner before you buy, especially right after a game or anti-cheat patch.',
   },
   {
     num: '02',
@@ -97,12 +97,12 @@ const defaultAcquisitionSteps: AcquisitionStep[] = [
   {
     num: '03',
     title: 'Pay securely',
-    desc: 'Checkout supports card, PayPal, and crypto. Your key unlocks instantly in the portal with free updates during your license.',
+    desc: 'The seller checkout page shows the payment methods it accepts. Your key unlocks in the portal, with free updates while the license is active.',
   },
   {
     num: '04',
     title: 'Install & play',
-    desc: 'Download the loader from your portal, load a safe preset, and launch Battlefield 6 through EA App or Steam. Discord support is there if setup looks off.',
+    desc: 'Download the loader from your portal, load a safe preset, and launch THE FINALS through Steam. Discord support is there if setup looks off.',
   },
 ];
 
@@ -114,15 +114,15 @@ function acquisitionFor(productName: string): ProductAcquisition {
 }
 
 const sharedGoodToKnow =
-  'Battlefield 6 receives frequent updates. Confirm module availability on the live status panel before you purchase or launch. Overlay density and aim settings that work in Conquest may need retuning for Breakthrough or smaller modes after patches.';
+  'THE FINALS receives frequent updates. Confirm module availability on the live status panel before you purchase or launch. Overlay density and aim settings that work in Cashout may need retuning for World Tour or smaller modes after patches.';
 
 const sharedLimitations =
-  'Third-party software in Battlefield 6 can violate EA Terms of Service and lead to account action or anti-cheat enforcement. You use this software at your own risk. Compatibility and availability can change after game, anti-cheat, or Windows updates without notice.';
+  'Third-party software in THE FINALS can violate the publisher Terms of Service and lead to account action or anti-cheat enforcement. You use this software at your own risk. Compatibility and availability can change after game, anti-cheat, or Windows updates without notice.';
 
-const bf6SystemRequirements: SystemRequirement[] = [
+const finalsSystemRequirements: SystemRequirement[] = [
   { icon: 'reqWindows', text: 'Windows 10 or Windows 11 (64-bit).' },
-  { icon: 'reqEpic', text: 'Battlefield 6 on PC via EA App or Steam — apply the latest game patch before launch.' },
-  { icon: 'reqCpu', text: 'Intel or AMD CPU that meets Battlefield 6 minimum specs.' },
+  { icon: 'reqEpic', text: 'THE FINALS on PC via Steam. Apply the latest game patch before launch.' },
+  { icon: 'reqCpu', text: 'Intel or AMD CPU that meets THE FINALS minimum specs.' },
   { icon: 'reqWifi', text: 'Stable internet for instant key delivery, portal access, and loader updates.' },
   { icon: 'reqSettings', text: 'Administrator rights for loader install; check live status after anti-cheat updates.' },
 ];
@@ -171,40 +171,40 @@ const gameplay = '/images/gameplay';
 
 const galleryRaw = {
   gpEsp: {
-    src: `${gameplay}/bf6-esp-wallhack.png`,
-    alt: 'Battlefield 6 ESP wallhack with player boxes, names, and distance tags on Conquest',
+    src: `${gameplay}/finals-player-esp.png`,
+    alt: 'THE FINALS player ESP with boxes and names in a courtyard fight',
     caption: 'Player ESP',
-    captionDesc: 'Boxes, names and distance readouts in a large-scale BF6 fight.',
+    captionDesc: 'Boxes and names on players during a fight.',
   },
   gpAimbot: {
-    src: `${gameplay}/bf6-aimbot.png`,
-    alt: 'Battlefield 6 aimbot overlay with FOV circle and bone priority on an enemy soldier',
+    src: `${gameplay}/finals-aimbot.png`,
+    alt: 'THE FINALS aimbot with an FOV circle and a detection marker',
     caption: 'Aimbot',
-    captionDesc: 'Smooth aim with FOV limits and visible checks in combat.',
+    captionDesc: 'FOV circle on a target during a fight.',
   },
   gpSkeleton: {
-    src: `${gameplay}/bf6-skeleton-esp.png`,
-    alt: 'Battlefield 6 skeleton ESP showing bone outlines and health through cover',
+    src: `${gameplay}/finals-skeleton-esp.png`,
+    alt: 'THE FINALS skeleton ESP on a player standing on a roof',
     caption: 'Skeleton ESP',
-    captionDesc: 'Skeleton overlays for tracking movement through smoke and cover.',
+    captionDesc: 'Skeleton overlay on a player at range.',
   },
-  gpVehicle: {
-    src: `${gameplay}/bf6-vehicle-esp.png`,
-    alt: 'Battlefield 6 vehicle ESP tagging tanks and transport with distance markers',
-    caption: 'Vehicle ESP',
-    captionDesc: 'Vehicle tags and range markers for combined-arms maps.',
+  gpDistance: {
+    src: `${gameplay}/finals-distance-esp.png`,
+    alt: 'THE FINALS player ESP boxes on distant players',
+    caption: 'Distance',
+    captionDesc: 'Player boxes on targets farther down the site.',
   },
-  gpRadar: {
-    src: `${gameplay}/bf6-radar.png`,
-    alt: 'Battlefield 6 radar overlay with nearby infantry and objective context',
-    caption: 'Radar',
-    captionDesc: 'Mini-radar context for pushes and flanks on wide maps.',
+  gpCover: {
+    src: `${gameplay}/finals-cover-esp.png`,
+    alt: 'THE FINALS skeleton and name tags on a player behind a tree',
+    caption: 'Through cover',
+    captionDesc: 'Skeleton and name tags on a player behind foliage.',
   },
-  gpConquest: {
-    src: `${gameplay}/bf6-conquest-esp.png`,
-    alt: 'Battlefield 6 Conquest ESP with squad markers and objective awareness',
-    caption: 'Conquest ESP',
-    captionDesc: 'Squad and objective awareness tuned for 64-player Conquest.',
+  gpCashout: {
+    src: `${gameplay}/finals-cover-esp.png`,
+    alt: 'THE FINALS skeleton and name tags on a player behind a tree',
+    caption: 'Through cover',
+    captionDesc: 'Skeleton and name tags on a player behind foliage.',
   },
 };
 
@@ -222,41 +222,41 @@ function slide(...keys: GalleryKey[]): ProductSlide[] {
 
 function slugFromHref(href: string): string {
   const segment = href.replace(PRODUCT_BASE, '').replace(/^\//, '').replace(/\/$/, '');
-  return segment || 'battlefield-6-cheats';
+  return segment || 'complete';
 }
 
 const tierAbout: Record<string, ProductPage['about']> = {
   complete: [
     {
       type: 'p',
-      text: 'Battlefield 6 Complete bundles all 29 modules—12 aimbot options, 9 visual overlays, and 8 misc tools—so you can tune awareness and tracking for Conquest, Breakthrough, and combined-arms fights on one license.',
+      text: 'Complete puts all 29 modules on one license: 12 aimbot options, 9 visual overlays, and 8 misc tools. That covers tracking and awareness for Cashout, World Tour, and Ranked.',
     },
-    { type: 'h2', text: 'Built for large-scale PC matches' },
+    { type: 'h2', text: 'Built for arena PC matches' },
     {
       type: 'p',
-      text: 'Save configs to the cloud, swap menu language, and cap FPS so overlays stay readable when dozens of players and vehicles share the same sector. Start with portal presets before you raise smoothness or ESP range.',
+      text: 'You can save configs, switch the menu between English and Chinese, and cap FPS if the overlay is heavy. Start with a low smoothness and a short ESP distance, then raise them after a Quick Cash match.',
     },
   ],
   aimbot: [
     {
       type: 'p',
-      text: 'The Aimbot plan focuses on the 12 tracking modules: smoothness, FOV, bone selection, team and bot filters, and visible checks—without paying for the full visual suite if you already run a minimal HUD.',
+      text: 'This plan is the 12 tracking modules: smoothness, FOV, bone selection, team and bot filters, and a visible check. It does not include the visual suite.',
     },
     { type: 'h2', text: 'Tune before you queue' },
     {
       type: 'p',
-      text: 'Draw FOV border and background help you see lock range without cluttering center screen. Pair conservative smoothness with visible check enabled for open-field Conquest pushes.',
+      text: 'The FOV border and background show the lock area on screen. Keep smoothness modest and leave the visible check on until you know how the aim behaves in Cashout.',
     },
   ],
   'esp-wallhack': [
     {
       type: 'p',
-      text: 'ESP / wallhack covers the nine visual modules: player and bot ESP, boxes, skeletons, snaplines, health bars, names, distance, and max range—ideal when map awareness matters more than aim automation.',
+      text: 'This plan is the nine visual modules: player and bot ESP, boxes, skeletons, snaplines, health bars, names, distance, and max range. It does not move your crosshair.',
     },
     { type: 'h2', text: 'Readable overlays at range' },
     {
       type: 'p',
-      text: 'On Breakthrough and Conquest, max distance and team color filters keep long-range tags usable. Test skeleton vs box layouts in a custom match before you rely on them in live servers.',
+      text: 'On World Tour and Cashout, a shorter max distance keeps the tags usable when several teams share a site. Try boxes before skeletons in Quick Cash if your frame rate dips.',
     },
   ],
 };
@@ -283,19 +283,19 @@ const tierBodies: Record<string, ProductPage['body']> = {
     { type: 'h2', text: 'Recommended pairing' },
     {
       type: 'p',
-      text: 'Many players pair this plan with forum threads on smoothness and FOV before their first Breakthrough session. If you need player boxes and skeletons, compare the ESP / wallhack plan or step up to Complete.',
+      text: 'Many players pair this plan with forum threads on smoothness and FOV before their first World Tour session. If you need player boxes and skeletons, compare the ESP / wallhack plan or step up to Complete.',
     },
   ],
   'esp-wallhack': [
     { type: 'h2', text: 'Visual module breakdown' },
     {
       type: 'p',
-      text: 'Player ESP and bot ESP share max distance, health bar, skeleton, snapline, box, name, and distance toggles. Filter colors for friendlies vs enemies, shorten range on dense Conquest sectors, and use skeleton mode when you track movement through smoke.',
+      text: 'Player ESP and bot ESP share max distance, health bar, skeleton, snapline, box, name, and distance toggles. Shorten the range when a Cashout site gets crowded, and try skeleton only if boxes are not enough to follow someone through cover.',
     },
     { type: 'h2', text: 'Layout tips' },
     {
       type: 'p',
-      text: 'Snaplines help orientation on vertical maps; boxes stay cleaner for streaming layouts. Save a Conquest preset and a Breakthrough preset through the config system when you buy Complete—or add misc tools later if you only need visuals today.',
+      text: 'Snaplines help when a fight moves between floors. Boxes stay easier to read if you are recording. Config save and share are on the Complete plan, not on this visual plan.',
     },
   ],
 };
@@ -305,45 +305,45 @@ const productContent: Record<
   Pick<ProductPage, 'overview' | 'images' | 'fullFeatures' | 'goodToKnow' | 'limitations' | 'systemRequirements'>
 > = {
   complete: {
-    images: slide('gpEsp', 'gpAimbot', 'gpSkeleton', 'gpVehicle', 'gpConquest'),
+    images: slide('gpEsp', 'gpAimbot', 'gpSkeleton', 'gpDistance', 'gpCashout'),
     goodToKnow: sharedGoodToKnow,
     limitations: sharedLimitations,
-    systemRequirements: bf6SystemRequirements,
+    systemRequirements: finalsSystemRequirements,
     fullFeatures: [...aimbotModules, ...visualModules, ...miscModules],
     overview: {
       title: 'Overview',
       paragraphs: [
-        'Battlefield 6 is a modern military first-person shooter with large-scale battles, vehicles, and intense team combat. Complete battlefield6 hacks add aimbot tuning, ESP wallhack, and radar-style awareness so you read pushes instead of guessing.',
-        'This plan includes all 29 modules—12 aimbot options, 9 visual overlays, and 8 misc tools (config save/load, crosshair, menu binds, FPS limit, and more). Instant delivery, free updates during your key, and 24/7 setup help are included.',
-        'Always re-check live status before launch, especially after a Battlefield 6 or anti-cheat update.',
+        'THE FINALS is a destruction-heavy arena shooter. Cashout, World Tour, Quick Cash, and Ranked are the modes this site covers. Complete adds the aimbot list and the ESP overlays so you can see a push instead of guessing who is behind the next wall.',
+        'The count is 29 modules: 12 aimbot options, 9 visual overlays, and 8 misc tools (config save/load/share, crosshair, menu binds, FPS limit, menu language, and the AWS and Cloud-DMA options). The key shows up in the portal, and updates during that key are free.',
+        'Always re-check live status before launch, especially after a THE FINALS or anti-cheat update.',
       ],
     },
   },
   aimbot: {
-    images: slide('gpAimbot', 'gpConquest', 'gpEsp'),
+    images: slide('gpAimbot', 'gpCashout', 'gpEsp'),
     goodToKnow: sharedGoodToKnow,
     limitations: sharedLimitations,
-    systemRequirements: bf6SystemRequirements,
+    systemRequirements: finalsSystemRequirements,
     fullFeatures: [...aimbotModules],
     overview: {
-      title: 'Battlefield 6 Aimbot: smooth FOV and bones',
+      title: 'What the aimbot plan actually includes',
       paragraphs: [
-        'The Aimbot plan delivers all twelve tracking modules—smoothness, FOV, bone selection, visible check, and team or bot filters—without the full ESP suite.',
-        'Use FOV drawing and distance caps to keep locks readable in open Conquest lanes. Pair with ESP / wallhack or Complete if you want boxes and skeletons on the same key.',
+        'Smoothness, FOV, bone selection, a visible check, and team or bot filters. Smoothness is the control that slows the pull. A higher value is closer to a nudge than a snap.',
+        'Draw the FOV if you want to see the lock area, and cap distance so it does not reach across the whole site. Boxes and skeletons are on the ESP plan, or on Complete if you want both.',
       ],
     },
   },
   'esp-wallhack': {
-    images: slide('gpEsp', 'gpSkeleton', 'gpRadar'),
+    images: slide('gpEsp', 'gpSkeleton', 'gpCover'),
     goodToKnow: sharedGoodToKnow,
     limitations: sharedLimitations,
-    systemRequirements: bf6SystemRequirements,
+    systemRequirements: finalsSystemRequirements,
     fullFeatures: [...visualModules],
     overview: {
-      title: 'Battlefield 6 ESP and wallhack',
+      title: 'What the ESP plan actually draws',
       paragraphs: [
-        'ESP / wallhack includes nine visual modules: player and bot overlays, health bars, skeletons, snaplines, boxes, names, distance, and max range.',
-        'Tune colors and distance before 64-player Conquest. Skeleton and box layouts are covered on this page with gameplay from bf6-esp-wallhack and bf6-skeleton-esp assets.',
+        'Player ESP, bot ESP, health bars, skeletons, snaplines, boxes, names, distance, and a max range. Wallhack on this page means those overlays draw through cover. It does not aim for you.',
+        'Shorten the max distance before a Cashout if the tags pile up. The gallery shows the box and skeleton layouts that are in this plan.',
       ],
     },
   },
@@ -404,14 +404,7 @@ export function getAllCheatSlugs() {
   return cheatPages.map((p) => p.slug);
 }
 
-export const heroSlides = slide(
-  'gpEsp',
-  'gpAimbot',
-  'gpSkeleton',
-  'gpVehicle',
-  'gpRadar',
-  'gpConquest',
-);
+export const heroSlides = slide('gpEsp', 'gpAimbot', 'gpSkeleton', 'gpDistance', 'gpCashout');
 
 export function getProductFeatureGroups(slug: string): { heading: string; features: readonly string[] }[] {
   if (slug === 'aimbot') {
@@ -428,10 +421,10 @@ export function getProductFeatureGroups(slug: string): { heading: string; featur
 }
 
 export const productHub = {
-  path: PRODUCT_BASE,
+  path: HUB_PATH,
   title: t.products.title,
   subtitle: t.products.subtitle,
   description:
-    'Battlefield 6 cheats for PC: Complete suite, Aimbot, and ESP / wallhack plans with config saves for Conquest and Breakthrough.',
-  buyUrl: checkoutForSlug('battlefield-6-cheats'),
+    'Compare the full suite, the aimbot plan, and the ESP plan before you check out.',
+  buyUrl: checkoutForSlug('complete'),
 };

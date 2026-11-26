@@ -1,12 +1,12 @@
 {
-  "name": "BF6 Cheats",
-  "short_name": "BF6 Cheats",
-  "description": "Battlefield 6 cheats for PC: aimbot, ESP, wallhack, vehicle tags and radar.",
+  "name": "THE FINALS Cheats",
+  "short_name": "THE FINALS Cheats",
+  "description": "THE FINALS cheats for PC: aimbot, ESP, and wallhack.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0D0A14",
-  "theme_color": "#0D0A14",
+  "background_color": "#0c0c0c",
+  "theme_color": "#0c0c0c",
   "lang": "en-US",
   "icons": [
     {

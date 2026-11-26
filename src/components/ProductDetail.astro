@@ -15,7 +15,6 @@ import ProductDescriptionSection from './product/ProductDescriptionSection.astro
 import ProductExperienceSection from './product/ProductExperienceSection.astro';
 import ProductRelatedForumSection from './product/ProductRelatedForumSection.astro';
 import BlogShareBar from './BlogShareBar.astro';
-import ProductAddonCards from './ProductAddonCards.astro';
 import { getProductFeatureGroups } from '../data/products';
 
 interface Props {
@@ -79,8 +78,6 @@ const featureGroups = getProductFeatureGroups(product.slug);
 
 <ProductFeaturesSection featureGroups={featureGroups} productName={product.name} />
 
-<ProductAddonCards />
-
 <ProductExperienceSection
   images={product.images}
   acquisition={product.acquisition}
@@ -93,6 +90,20 @@ const featureGroups = getProductFeatureGroups(product.slug);
   id="faq"
   items={productFaqs}
   titleId={`catalog-faq-${product.slug}`}
+  title={
+    product.slug === 'aimbot'
+      ? 'The Finals aimbot questions'
+      : product.slug === 'esp-wallhack'
+        ? 'The Finals ESP questions'
+        : 'Complete suite questions'
+  }
+  subtitle={
+    product.slug === 'aimbot'
+      ? 'FOV, smoothness, and what this aimbot plan leaves out.'
+      : product.slug === 'esp-wallhack'
+        ? 'Player overlays, wallhack range, and what this visual plan leaves out.'
+        : 'Module coverage, setup, and what to check after a game patch.'
+  }
   class="border-t border-border bg-background"
 />
 </div>

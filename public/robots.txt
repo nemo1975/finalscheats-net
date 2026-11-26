@@ -3,4 +3,4 @@ Allow: /
 
 Disallow: /go/
 
-Sitemap: https://bf6cheat.org/sitemap.xml
+Sitemap: https://finalcheats.net/sitemap.xml

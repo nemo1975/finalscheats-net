@@ -33,7 +33,7 @@ const {
   description = t.site.description,
   ogImage = DEFAULT_OG_IMAGE,
   ogImageAlt = title,
-  logoAlt = 'BF6 Cheats logo',
+  logoAlt = 'THE FINALS Cheats logo',
   ogType = 'website',
   articlePublishedTime,
   articleModifiedTime,
@@ -51,7 +51,7 @@ const robotsContent = noindex || previewHost
 ---
 
 <!doctype html>
-<html lang="en" class="dark fonts-pending">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <style is:inline>
@@ -73,7 +73,6 @@ const robotsContent = noindex || previewHost
           if (stored === 'light') document.documentElement.classList.remove('dark');
           else if (stored === 'dark') document.documentElement.classList.add('dark');
         } catch (e) {}
-        document.documentElement.classList.add('fonts-pending');
       })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -82,7 +81,7 @@ const robotsContent = noindex || previewHost
     <meta name="author" content={t.site.name} />
     <meta name="robots" content={robotsContent} />
     <meta name="googlebot" content={robotsContent} />
-    <meta name="theme-color" content="#0D0A14" />
+    <meta name="theme-color" content="#0c0c0c" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="en" href={canonicalURL} />
     <link rel="alternate" hreflang="x-default" href={canonicalURL} />

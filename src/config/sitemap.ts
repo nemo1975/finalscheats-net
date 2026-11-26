@@ -18,6 +18,18 @@ export function sitemapSerialize(item: SitemapItem): SitemapItem | undefined {
     return item;
   }
 
+  if (
+    path === '/the-finals-hacks/' ||
+    path === '/the-finals-aimbot/' ||
+    path === '/the-finals-esp/' ||
+    path === '/the-finals-cheat-features/' ||
+    path === '/the-finals-cheats-faq/'
+  ) {
+    item.priority = 0.9;
+    item.changefreq = 'weekly';
+    return item;
+  }
+
   if (path === '/blog/') {
     item.priority = 0.85;
     item.changefreq = 'weekly';

@@ -33,7 +33,7 @@ function searchBlob(post: (typeof posts)[number]) {
 <BaseLayout
   title={seo.title}
   description={seo.description}
-  logoAlt="Blog – Battlefield 6 Hacks logo"
+  logoAlt="Blog – THE FINALS Cheats logo"
   jsonLd={[
     collectionPageSchema({ name: seo.title, description: seo.description, url: '/blog/' }),
     breadcrumbSchema(breadcrumbs),
@@ -47,8 +47,8 @@ function searchBlob(post: (typeof posts)[number]) {
       <div class="blog-index-hero__intro mx-auto mt-6 max-w-3xl text-center">
         <SectionHeader
           eyebrow="Guides & reviews"
-          title="Battlefield 6 cheats blog – aimbot, ESP & setup guides"
-          desc="Aimbot tuning, ESP layouts, pricing, setup, and ban-risk notes for PC players—written for people comparing plans before checkout."
+          title="THE FINALS cheats blog – aimbot, ESP & setup guides"
+          desc="Aimbot tuning, ESP layouts, plan length, setup, and ban risk for PC players who are still comparing plans."
           titleId="blog-index-title"
           centered
           headingLevel={1}
@@ -74,12 +74,12 @@ function searchBlob(post: (typeof posts)[number]) {
 
   <section class="py-10 md:py-14" aria-labelledby="blog-list-heading">
     <div class="mx-auto max-w-6xl px-5">
-      <h2 id="blog-list-heading" class="mb-2 text-center text-xl font-semibold normal-case">Blog: latest Battlefield 6 guides</h2>
+      <h2 id="blog-list-heading" class="mb-2 text-center text-xl font-semibold normal-case">Blog: latest THE FINALS guides</h2>
       <p class="mb-6 text-center text-sm text-muted-foreground">Blog posts cover aimbot tuning, loader setup, and plan comparisons for PC players.</p>
       <div class="blog-index-grid grid gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3" data-blog-grid id="blog-grid">
         {posts.length === 0 && (
           <p class="col-span-full rounded-xl border border-dashed border-border bg-muted/20 p-8 text-center text-muted-foreground">
-            Guides are syncing—refresh in a moment or run a production build locally.
+            Guides are syncing. Refresh in a moment, or run a production build locally.
           </p>
         )}
         {posts.map((post, index) => (

@@ -235,6 +235,27 @@
   text-align: left;
 }
 
+.product-checkout__reqs {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: color-mix(in oklch, var(--background) 80%, transparent);
+}
+
+.product-checkout__reqs li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--muted-foreground);
+}
+
 .product-detail .product-checkout .card-title-band {
   justify-content: flex-start;
   text-align: left;

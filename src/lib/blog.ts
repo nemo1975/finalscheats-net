@@ -4,18 +4,22 @@ export type BlogEntry = CollectionEntry<'blog'>;
 
 /** Newest first, then prompt list order when dates match. */
 export const BLOG_LIST_ORDER = [
-  'best-battlefield-6-cheats',
-  'battlefield-6-aimbot-esp-features',
-  'battlefield-6-cheat-pricing',
-  'battlefield-6-esp-wallhack-explained',
-  'battlefield-6-cheat-setup-guide',
-  'battlefield-6-ban-risk-explained',
-  'how-to-choose-a-battlefield-6-cheat-provider',
-  'battlefield-6-config-presets',
-  'battlefield-6-hwid-reset-guide',
-  'battlefield-6-cheat-troubleshooting-faq',
-  'battlefield-6-bot-lobbies-and-casual-play',
-  'battlefield-6-free-vs-paid-cheats',
+  'the-finals-cheat-menu-guide',
+  'hwid-spoofer-for-a-new-pc',
+  'the-finals-cheats-what-you-get',
+  'cloud-dma-add-on-explained',
+  'best-the-finals-cheats',
+  'the-finals-aimbot-esp-features',
+  'the-finals-cheat-pricing',
+  'the-finals-esp-wallhack-explained',
+  'the-finals-cheat-setup-guide',
+  'the-finals-ban-risk-explained',
+  'how-to-choose-a-the-finals-cheat-provider',
+  'the-finals-config-presets',
+  'the-finals-hwid-reset-guide',
+  'the-finals-cheat-troubleshooting-faq',
+  'the-finals-practice-and-casual-play',
+  'the-finals-free-vs-paid-cheats',
 ] as const;
 
 export const BLOG_PAGE_SIZE = 12;
@@ -41,18 +45,22 @@ export function paginateBlogPosts(posts: BlogEntry[], page: number): BlogEntry[]
 }
 
 const BLOG_READ_LABELS: Record<string, string> = {
-  'best-battlefield-6-cheats': 'Read buyer guide',
-  'battlefield-6-aimbot-esp-features': 'Read settings guide',
-  'battlefield-6-cheat-pricing': 'Read pricing guide',
-  'battlefield-6-esp-wallhack-explained': 'Read ESP guide',
-  'battlefield-6-cheat-setup-guide': 'Read setup guide',
-  'battlefield-6-ban-risk-explained': 'Read ban risk guide',
-  'how-to-choose-a-battlefield-6-cheat-provider': 'Read provider checklist',
-  'battlefield-6-config-presets': 'Read preset guide',
-  'battlefield-6-hwid-reset-guide': 'Read HWID guide',
-  'battlefield-6-cheat-troubleshooting-faq': 'Read troubleshooting FAQ',
-  'battlefield-6-bot-lobbies-and-casual-play': 'Read casual play guide',
-  'battlefield-6-free-vs-paid-cheats': 'Read free vs paid guide',
+  'the-finals-cheat-menu-guide': 'Read the menu guide',
+  'hwid-spoofer-for-a-new-pc': 'Read the spoofer guide',
+  'the-finals-cheats-what-you-get': 'Read what you get',
+  'cloud-dma-add-on-explained': 'Read the Cloud DMA guide',
+  'best-the-finals-cheats': 'Read buyer guide',
+  'the-finals-aimbot-esp-features': 'Read settings guide',
+  'the-finals-cheat-pricing': 'Read pricing guide',
+  'the-finals-esp-wallhack-explained': 'Read ESP guide',
+  'the-finals-cheat-setup-guide': 'Read setup guide',
+  'the-finals-ban-risk-explained': 'Read ban risk guide',
+  'how-to-choose-a-the-finals-cheat-provider': 'Read provider checklist',
+  'the-finals-config-presets': 'Read preset guide',
+  'the-finals-hwid-reset-guide': 'Read HWID guide',
+  'the-finals-cheat-troubleshooting-faq': 'Read troubleshooting FAQ',
+  'the-finals-practice-and-casual-play': 'Read casual play guide',
+  'the-finals-free-vs-paid-cheats': 'Read free vs paid guide',
 };
 
 /** Unique card CTA per post (not "read more"). */

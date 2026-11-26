@@ -1,5 +1,7 @@
 export declare const CHECKOUT_URLS: {
-  readonly battlefield6: string;
+  readonly thefinals: string;
+  readonly cloudDma: string;
+  readonly hwidSpoofer: string;
 };
 
 export declare const CHECKOUT_PATH_REDIRECTS: Map<string, string>;

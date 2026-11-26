@@ -1,0 +1,74 @@
+---
+import '../styles/product-cheat-page.css';
+import type { AddonProduct } from '../data/addonProducts';
+import type { BreadcrumbItem } from '../utils/schema';
+import { heroSlides } from '../data/products';
+import Breadcrumbs from './Breadcrumbs.astro';
+import BlogShareBar from './BlogShareBar.astro';
+import ProductScreenshotGallery from './ProductScreenshotGallery.astro';
+import ProductCheckoutPanel from './product/ProductCheckoutPanel.astro';
+import { Badge } from '@/components/starwind/badge';
+
+interface Props {
+  addon: AddonProduct;
+  breadcrumbs: BreadcrumbItem[];
+  shareTitle: string;
+}
+
+const { addon, breadcrumbs, shareTitle } = Astro.props;
+---
+
+<div class="product-detail">
+  <section class="product-detail-hero py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} class="product-detail__breadcrumbs" />
+
+      <div class="mt-6">
+        <header class="product-detail-header space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <Badge variant="secondary">{addon.label}</Badge>
+            <Badge variant="outline">THE FINALS</Badge>
+            <Badge variant="outline">Windows PC</Badge>
+          </div>
+          <h1 class="max-w-3xl text-3xl font-bold normal-case leading-tight md:text-4xl">{addon.heading}</h1>
+          <p class="text-xl font-semibold text-primary">{addon.name}</p>
+          <p class="max-w-2xl text-lg leading-relaxed text-muted-foreground">{addon.description}</p>
+        </header>
+        <div class="mt-4">
+          <BlogShareBar title={shareTitle} path={addon.path} />
+        </div>
+      </div>
+
+      <div class="product-detail-hero__grid mt-10 grid items-start gap-8">
+        <ProductScreenshotGallery images={addon.images ?? heroSlides} id={`gallery-${addon.id}`} />
+        <ProductCheckoutPanel
+          product={{
+            slug: addon.id,
+            title: addon.name,
+            buyUrl: addon.buyUrl,
+            systemRequirements: addon.requirements,
+          }}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="border-b border-border bg-muted/20 py-12 md:py-16" aria-labelledby={`${addon.id}-glance`}>
+    <div class="mx-auto max-w-6xl px-5">
+      <p class="text-xs font-medium uppercase tracking-wider text-primary">At a glance</p>
+      <h2 id={`${addon.id}-glance`} class="mt-2 text-2xl font-semibold normal-case">What this covers</h2>
+      <p class="mt-3 max-w-2xl text-muted-foreground">{addon.description}</p>
+      <ul class="mt-8 flex flex-wrap gap-2.5">
+        {
+          addon.highlights.map((item) => (
+            <li>
+              <Badge variant="outline" size="lg" class="rounded-full px-4 py-2 text-sm font-medium leading-snug">
+                {item}
+              </Badge>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</div>

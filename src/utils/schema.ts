@@ -137,11 +137,6 @@ export function discussionForumPostingSchema(input: {
   };
 }
 
-function offerUrl(path: string): string {
-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
-  return canonicalUrl(path);
-}
-
 export function productSchema(input: {
   name: string;
   description: string;
@@ -161,15 +156,6 @@ export function productSchema(input: {
       name: siteName,
     },
     ...(input.image ? { image: absoluteAssetUrl(input.image) } : {}),
-    offers: {
-      '@type': 'Offer',
-      url: offerUrl(input.offerUrl),
-      availability: 'https://schema.org/InStock',
-      seller: {
-        '@type': 'Organization',
-        name: siteName,
-      },
-    },
   };
 }
 

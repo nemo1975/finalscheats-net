@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { Button } from '@/components/starwind/button';
+import { resolvePageSeo } from '../config/seo';
+import { breadcrumbSchema, webPageSchema } from '../utils/schema';
+import { ROUTES } from '../utils/path';
+
+const seo = resolvePageSeo(ROUTES.features);
+const breadcrumbs = [
+  { name: 'Homepage', path: '/' },
+  { name: 'Cheat features', path: ROUTES.features },
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  jsonLd={[
+    webPageSchema({ name: seo.title, description: seo.description, url: ROUTES.features }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <section class="border-b border-border bg-muted/10 py-8 md:py-12">
+    <div class="mx-auto max-w-6xl px-5">
+      <Breadcrumbs items={breadcrumbs} />
+      <header class="mx-auto mt-6 max-w-3xl text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-primary">Cheat menu</p>
+        <h1 class="mt-3 font-[family-name:var(--font-heading)] text-3xl font-bold normal-case tracking-tight md:text-4xl">
+          The Finals Cheat Features
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-muted-foreground">
+          These are the modules in the menu: aimbot, ESP and wallhack, the crosshair tools, and config save/load. Which plan includes which row is on the
+          <a class="text-primary hover:underline" href={ROUTES.products}>plans</a>,
+          <a class="text-primary hover:underline" href={ROUTES.aimbot}>aimbot</a>, and
+          <a class="text-primary hover:underline" href={ROUTES.esp}>ESP</a>
+          pages.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3">
+          <Button as="a" href={ROUTES.products} variant="primary">View hack plans</Button>
+          <Button as="a" href={ROUTES.faq} variant="outline">Read the FAQ</Button>
+        </div>
+      </header>
+    </div>
+  </section>
+  <FeaturesSection
+    title="Modules in the cheat menu"
+    desc="Aimbot, player overlays, health readouts, crosshair tools, and config saves. These are the same modules listed on the plan pages."
+    titleId="cheat-features-title"
+  />
+</BaseLayout>

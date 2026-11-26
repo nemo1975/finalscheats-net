@@ -14,7 +14,7 @@ const breadcrumbs = [{ name: 'Homepage', path: '/' }, { name: 'Forum home', path
 const categoryKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '');
 ---
 
-<BaseLayout title={seo.title} description={seo.description} logoAlt="Forum – Battlefield 6 Hacks community logo" jsonLd={[
+<BaseLayout title={seo.title} description={seo.description} logoAlt="Forum – THE FINALS Cheats community logo" jsonLd={[
   collectionPageSchema({ name: `${t.site.name} Forum`, description: seo.description, url: '/forum/' }),
   breadcrumbSchema(breadcrumbs),
 ]}>
@@ -23,11 +23,11 @@ const categoryKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '
       <Breadcrumbs items={breadcrumbs} />
       <header class="forum-hero">
         <div>
-          <p class="section-header__eyebrow">Battlefield 6 community</p>
-          <h1>Battlefield 6 cheats forum – aimbot, ESP setup &amp; patch talk</h1>
-          <p class="forum-hero__copy">This forum is for loader setup, aimbot tuning, ESP layouts, vehicle tags, and honest patch-day talk from PC players.</p>
+          <p class="section-header__eyebrow">THE FINALS community</p>
+          <h1>THE FINALS cheats forum – aimbot, ESP setup &amp; patch talk</h1>
+          <p class="forum-hero__copy">This forum is for loader setup, aimbot tuning, ESP layouts, and honest patch-day talk from PC players.</p>
         </div>
-        <a class="forum-create" href="/products/battlefield-6-cheats/"><Icon name="navProducts" size={17} /> Compare hack plans</a>
+        <a class="forum-create" href="/the-finals-hacks/"><Icon name="navProducts" size={17} /> Compare hack plans</a>
       </header>
 
       <div class="mt-4 flex justify-end">
@@ -96,10 +96,10 @@ const categoryKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, '
           <section class="forum-side-card forum-about" id="community-guidelines">
             <div class="forum-side-card__banner"></div>
             <div class="forum-about__content">
-              <div class="forum-about__title"><span class="forum-community-avatar forum-community-avatar--brand"><img src="/logo.svg" alt="Forum – Battlefield 6 Hacks community logo" width="34" height="34" /></span><h2>Forum: BF6 PC players</h2></div>
-              <p>Swap aimbot presets, ESP color ideas, and loader tips in this forum before you jump into Conquest or Breakthrough.</p>
+              <div class="forum-about__title"><span class="forum-community-avatar forum-community-avatar--brand"><img src="/logo.svg" alt="Forum – THE FINALS Cheats community logo" width="34" height="34" /></span><h2>Forum: THE FINALS PC players</h2></div>
+              <p>Swap aimbot presets, ESP color ideas, and loader tips in this forum before you jump into Cashout or World Tour.</p>
               <div class="forum-stats"><span><b>{forumPosts.length}</b> threads</span><span><b>{forumCategories.length}</b> topics</span></div>
-              <a class="forum-join" href="/faq/">Read the FAQ</a>
+              <a class="forum-join" href="/the-finals-cheats-faq/">Read the FAQ</a>
             </div>
           </section>
           <section class="forum-side-card" id="communities">

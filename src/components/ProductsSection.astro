@@ -2,12 +2,14 @@
 import '../styles/product-cheat-page.css';
 import { t } from '../i18n';
 import { productPages } from '../data/products';
+import { ADDON_PRODUCTS } from '../data/addonProducts';
 import { cheatTierIcons, productCategoryIcons } from '../data/sectionIcons';
 import SectionHeader from './SectionHeader.astro';
 import CatalogCard from './CatalogCard.astro';
 import { productPath } from '../utils/path';
 
 const s = t.products;
+const catalog = productPages.filter((product) => product.slug === 'complete');
 
 function cardIcon(product: (typeof productPages)[number]) {
   if (product.kind === 'tier') {
@@ -30,7 +32,7 @@ function cardLabel(product: (typeof productPages)[number]) {
 
     <div class="mt-12 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {
-        productPages.map((product) => (
+        catalog.map((product) => (
           <CatalogCard
             label={cardLabel(product)}
             title={product.title}
@@ -42,8 +44,22 @@ function cardLabel(product: (typeof productPages)[number]) {
             badge={product.badge}
             variant={product.variant}
             buyLabel={`Buy ${product.name} key`}
-            viewLabel={`See ${product.name} modules`}
+            viewLabel="View details"
             maxFeatures={5}
+          />
+        ))
+      }
+      {
+        ADDON_PRODUCTS.map((addon) => (
+          <CatalogCard
+            label={addon.id === 'cloud-dma' ? 'Add-on' : 'Utility'}
+            title={addon.name}
+            href={addon.path}
+            buyUrl={addon.buyUrl}
+            features={addon.highlights}
+            icon={addon.id === 'cloud-dma' ? 'dmaHardware' : 'shield'}
+            buyLabel={`Buy ${addon.name}`}
+            viewLabel="View details"
           />
         ))
       }

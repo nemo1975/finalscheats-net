@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getProductPage, productHub } from '../data/products';
+import { getPageSeoEntry } from '../config/pageSeo';
+import { breadcrumbSchema, productSchema } from '../utils/schema';
+import ProductDetail from '../components/ProductDetail.astro';
+import { ROUTES } from '../utils/path';
+
+const product = getProductPage('esp-wallhack');
+if (!product) {
+  return Astro.redirect(productHub.path);
+}
+
+const pagePath = ROUTES.esp;
+const seoEntry = getPageSeoEntry(pagePath);
+const metaTitle = seoEntry?.title ?? 'The Finals ESP for PC';
+const metaDescription = seoEntry?.description ?? product.desc;
+const breadcrumbs = [
+  { name: 'Homepage', path: '/' },
+  { name: 'The Finals hacks', path: productHub.path },
+  { name: 'The Finals ESP', path: pagePath },
+];
+---
+
+<BaseLayout
+  title={metaTitle}
+  description={metaDescription}
+  jsonLd={[
+    productSchema({
+      name: metaTitle,
+      description: metaDescription,
+      url: pagePath,
+      offerUrl: product.buyUrl,
+      image: product.images[0]?.src,
+      sku: product.slug,
+    }),
+    breadcrumbSchema(breadcrumbs),
+  ]}
+>
+  <ProductDetail product={product} breadcrumbs={breadcrumbs} showShareBar shareTitle={metaTitle} sharePath={pagePath} />
+</BaseLayout>

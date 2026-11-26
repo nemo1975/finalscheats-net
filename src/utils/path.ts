@@ -1,4 +1,4 @@
-import { PRODUCT_BASE } from '../config/site';
+import { AIMBOT_PATH, ESP_PATH, FAQ_PATH, FEATURES_PATH, HUB_PATH, PRODUCT_BASE } from '../config/site';
 
 /** Normalize internal paths to match trailingSlash: 'always' and canonical URLs. */
 export function withTrailingSlash(path: string): string {
@@ -12,12 +12,12 @@ export function withTrailingSlash(path: string): string {
 
 /** Former /cheats/* URLs → current routes (301 targets match astro.config + middleware). */
 export const LEGACY_PATH_MAP: Record<string, string> = {
-  '/cheats': PRODUCT_BASE,
-  '/cheats/': PRODUCT_BASE,
-  '/cheats/lite': PRODUCT_BASE,
-  '/cheats/lite/': PRODUCT_BASE,
-  '/cheats/pro': PRODUCT_BASE,
-  '/cheats/pro/': PRODUCT_BASE,
+  '/cheats': HUB_PATH,
+  '/cheats/': HUB_PATH,
+  '/cheats/lite': HUB_PATH,
+  '/cheats/lite/': HUB_PATH,
+  '/cheats/pro': HUB_PATH,
+  '/cheats/pro/': HUB_PATH,
   '/cheats/elite': `${PRODUCT_BASE}complete/`,
   '/cheats/elite/': `${PRODUCT_BASE}complete/`,
   '/cheats/compare': '/forum/',
@@ -48,17 +48,26 @@ export const ROUTES = {
   blog: '/blog/',
   forum: '/forum/',
   reviews: '/reviews/',
-  products: PRODUCT_BASE,
+  products: HUB_PATH,
   productsComplete: `${PRODUCT_BASE}complete/`,
-  faq: '/faq/',
+  aimbot: AIMBOT_PATH,
+  esp: ESP_PATH,
+  features: FEATURES_PATH,
+  faq: FAQ_PATH,
   terms: '/terms/',
   about: '/about/',
   support: '/support/',
   privacy: '/privacy/',
 } as const;
 
+const PRODUCT_PATHS: Record<string, string> = {
+  complete: `${PRODUCT_BASE}complete/`,
+  aimbot: AIMBOT_PATH,
+  'esp-wallhack': ESP_PATH,
+};
+
 export function productPath(slug: string): string {
-  return `${PRODUCT_BASE}${slug}/`;
+  return PRODUCT_PATHS[slug] ?? `${PRODUCT_BASE}${slug}/`;
 }
 
 /** @deprecated Use productPath — cheat tier pages live under products. */

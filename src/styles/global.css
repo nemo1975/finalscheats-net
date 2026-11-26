@@ -156,11 +156,7 @@ html:not(.dark) .text-muted-foreground {
   }
 }
 
-html.fonts-pending body {
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-/* Lucide icons via Icon.astro — white in dark mode; muted + primary accents in light */
+/* Lucide icons via Icon.astro. White in dark mode; muted and primary accents in light. */
 .icon-app {
   color: #ffffff;
   transition: color 0.2s ease;
